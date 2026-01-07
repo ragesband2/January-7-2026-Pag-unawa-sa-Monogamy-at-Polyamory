@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pag-unawa sa Monogamy at Polyamory</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #4a6fa5;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+        
+        .subtitle {
+            color: #6c757d;
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+        
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .comparison-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+            justify-content: center;
+        }
+        
+        .relationship-card {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .relationship-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-header {
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .monogamy-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .polyamory-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .card-header h2 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .card-header h2::after {
+            content: "🔊";
+            position: absolute;
+            right: -30px;
+            opacity: 0.7;
+        }
+        
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+        }
+        
+        .card-image:hover img {
+            filter: hue-rotate(30deg) saturate(1.5);
+            box-shadow: 0 0 20px 5px rgba(255, 255, 255, 0.7);
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-content ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .card-content li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .card-content li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: #4a6fa5;
+            font-size: 1.2rem;
+        }
+        
+        .card-content li.clickable {
+            cursor: pointer;
+            color: #4a6fa5;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .card-content li.clickable:hover {
+            color: #764ba2;
+        }
+        
+        .card-content li.clickable::after {
+            content: "🔊";
+            position: absolute;
+            right: 0;
+            opacity: 0.7;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table th {
+            background: #4a6fa5;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-size: 1.2rem;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .comparison-table td.clickable {
+            cursor: pointer;
+            color: #4a6fa5;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .comparison-table td.clickable:hover {
+            color: #764ba2;
+        }
+        
+        .comparison-table td.clickable::after {
+            content: "🔊";
+            float: right;
+            opacity: 0.7;
+        }
+        
+        .conclusion {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .conclusion h2 {
+            color: #4a6fa5;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .conclusion p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .conclusion p.clickable {
+            cursor: pointer;
+            color: #4a6fa5;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .conclusion p.clickable:hover {
+            color: #764ba2;
+        }
+        
+        .conclusion p.clickable::after {
+            content: "🔊";
+            display: inline-block;
+            margin-left: 10px;
+            opacity: 0.7;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c757d;
+        }
+        
+        @media (max-width: 768px) {
+            .comparison-section {
+                flex-direction: column;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pag-unawa sa Monogamy at Polyamory</h1>
+        <p class="subtitle">Isang pagtingin sa magkaibang paraan ng relasyon</p>
+    </header>
+    
+    <div class="content-container">
+        <div class="comparison-section">
+            <div class="relationship-card">
+                <div class="card-header monogamy-header">
+                    <h2 onclick="speak('Monogamy', 'male')">Monogamy</h2>
+                    <p>Isang-tao-sa-isang-tao na relasyon</p>
+                </div>
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/monogamy/600/400.jpg" alt="Monogamy relationship">
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li class="clickable" onclick="speak('Isang partner lamang sa isang relasyon', 'female')">Isang partner lamang sa isang relasyon</li>
+                        <li class="clickable" onclick="speak('Eksklusibong emosyonal at pisikal na koneksyon', 'male')">Eksklusibong emosyonal at pisikal na koneksyon</li>
+                        <li class="clickable" onclick="speak('Karaniwang uri ng relasyon sa lipunan', 'female')">Karaniwang uri ng relasyon sa lipunan</li>
+                        <li class="clickable" onclick="speak('Maaaring magdulot ng selos at pag-aalala', 'male')">Maaaring magdulot ng selos at pag-aalala</li>
+                        <li class="clickable" onclick="speak('Matatag na foundation kung parehas ang komitmento', 'female')">Matatag na foundation kung parehas ang komitmento</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="relationship-card">
+                <div class="card-header polyamory-header">
+                    <h2 onclick="speak('Polyamory', 'female')">Polyamory</h2>
+                    <p>Maramihang relasyon na may konsentido ng lahat</p>
+                </div>
+                <div class="card-image">
+                    <img src="https://picsum.photos/seed/polyamory/600/400.jpg" alt="Polyamory relationship">
+                </div>
+                <div class="card-content">
+                    <ul>
+                        <li class="clickable" onclick="speak('Maramihang partner na may buong kaalaman at pahintulot', 'male')">Maramihang partner na may buong kaalaman at pahintulot</li>
+                        <li class="clickable" onclick="speak('Kailangan ng malinaw na komunikasyon at pagkakaintindihan', 'female')">Kailangan ng malinaw na komunikasyon at pagkakaintindihan</li>
+                        <li class="clickable" onclick="speak('Mas malawak na network ng suporta at pagmamahal', 'male')">Mas malawak na network ng suporta at pagmamahal</li>
+                        <li class="clickable" onclick="speak('Hinahamon ang tradisyonal na pananaw sa relasyon', 'female')">Hinahamon ang tradisyonal na pananaw sa relasyon</li>
+                        <li class="clickable" onclick="speak('Nangangailangan ng matataas na antas ng trust at honesty', 'male')">Nangangailangan ng matataas na antas ng trust at honesty</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>Aspeto</th>
+                    <th>Monogamy</th>
+                    <th>Polyamory</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Komitmento</td>
+                    <td class="clickable" onclick="speak('Eksklusibo sa isang tao', 'male')">Eksklusibo sa isang tao</td>
+                    <td class="clickable" onclick="speak('Ipinamahagi sa maraming tao', 'female')">Ipinamahagi sa maraming tao</td>
+                </tr>
+                <tr>
+                    <td>Komunikasyon</td>
+                    <td class="clickable" onclick="speak('Mahalaga ngunit mas nakatutok sa dalawa', 'male')">Mahalaga ngunit mas nakatutok sa dalawa</td>
+                    <td class="clickable" onclick="speak('Sobrang mahalaga sa lahat ng involve', 'female')">Sobrang mahalaga sa lahat ng involve</td>
+                </tr>
+                <tr>
+                    <td>Pagharap sa Selos</td>
+                    <td class="clickable" onclick="speak('Karaniwang isyu sa relasyon', 'male')">Karaniwang isyu sa relasyon</td>
+                    <td class="clickable" onclick="speak('Kailangang harapin nang bukas', 'female')">Kailangang harapin nang bukas</td>
+                </tr>
+                <tr>
+                    <td>Suportang Emosyonal</td>
+                    <td class="clickable" onclick="speak('Mula sa iisang partner', 'male')">Mula sa iisang partner</td>
+                    <td class="clickable" onclick="speak('Mula sa maraming source', 'female')">Mula sa maraming source</td>
+                </tr>
+                <tr>
+                    <td>Oras at Enerhiya</td>
+                    <td class="clickable" onclick="speak('Nakatutok sa isang relasyon', 'male')">Nakatutok sa isang relasyon</td>
+                    <td class="clickable" onclick="speak('Kailangang hati-hatiin', 'female')">Kailangang hati-hatiin</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="conclusion">
+            <h2>Pagpili ng Tamang Daan</h2>
+            <p class="clickable" onclick="speak('Ang pagpili ng uri ng relasyon ay personal na desisyon na dapat base sa iyong sariling values, needs at kakayahan', 'male')">
+                Ang pagpili ng uri ng relasyon ay personal na desisyon na dapat base sa iyong sariling values, needs at kakayahan.
+            </p>
+            <p class="clickable" onclick="speak('Mahalaga na maging tapat sa sarili at sa mga kasama sa relasyon', 'female')">
+                Mahalaga na maging tapat sa sarili at sa mga kasama sa relasyon.
+            </p>
+            <p class="clickable" onclick="speak('Ang matagumpay na relasyon, monogamous man o polyamorous, ay nangangailangan ng respeto, trust at malinaw na komunikasyon', 'male')">
+                Ang matagumpay na relasyon, monogamous man o polyamorous, ay nangangailangan ng respeto, trust at malinaw na komunikasyon.
+            </p>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 Relationship Education Resources</p>
+    </footer>
+    
+    <script>
+        // Function to speak text in Tagalog using Web Speech API
+        function speak(text, gender) {
+            // Cancel any ongoing speech
+            window.speechSynthesis.cancel();
+            
+            // Create a new speech synthesis utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set language to Filipino (Tagalog)
+            utterance.lang = 'fil-PH';
+            
+            // Set voice based on gender preference
+            const voices = window.speechSynthesis.getVoices();
+            
+            // Find a Filipino voice if available
+            let filipinoVoice = voices.find(voice => voice.lang.includes('fil'));
+            
+            // If no Filipino voice is found, try English with Philippine accent
+            if (!filipinoVoice) {
+                filipinoVoice = voices.find(voice => voice.lang.includes('en-PH'));
+            }
+            
+            // If still no suitable voice, use default
+            if (filipinoVoice) {
+                utterance.voice = filipinoVoice;
+            } else {
+                // If no specific voice found, try to match gender
+                if (gender === 'male') {
+                    const maleVoice = voices.find(voice => voice.name.includes('Male'));
+                    if (maleVoice) utterance.voice = maleVoice;
+                } else {
+                    const femaleVoice = voices.find(voice => voice.name.includes('Female'));
+                    if (femaleVoice) utterance.voice = femaleVoice;
+                }
+            }
+            
+            // Set speech parameters
+            utterance.rate = 0.9; // Slightly slower for clarity
+            utterance.pitch = gender === 'male' ? 0.9 : 1.1;
+            utterance.volume = 1;
+            
+            // Speak the text
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // Load voices when the page loads
+        window.addEventListener('load', () => {
+            // Some browsers need a small delay before voices are loaded
+            setTimeout(() => {
+                window.speechSynthesis.getVoices();
+            }, 100);
+        });
+        
+        // If voices change, update the list
+        window.speechSynthesis.onvoiceschanged = () => {
+            window.speechSynthesis.getVoices();
+        };
+        
+        // Add visual feedback when clicking on speakable elements
+        document.querySelectorAll('.clickable, h2').forEach(element => {
+            element.addEventListener('click', function() {
+                // Add a subtle animation
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
